@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prévention – Trottinettes électriques</title>
+<style>
+  :root { --navy:#12345a; --red:#d92d35; --pale:#eef4fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,Helvetica,sans-serif; background:#f3f6fa; color:#172b42; }
+  header { background:var(--navy); color:white; padding:28px 18px; text-align:center; }
+  header .symbol { font-size:42px; }
+  h1 { margin:8px 0; font-size:clamp(25px,5vw,36px); }
+  header p { margin:0; font-size:18px; }
+  main { max-width:760px; margin:24px auto; padding:0 16px 30px; }
+  .card { background:white; border-radius:16px; padding:22px; box-shadow:0 4px 18px #102a4312; }
+  label { display:block; font-weight:bold; margin-bottom:8px; }
+  select { width:100%; padding:13px; border:1px solid #b8c5d3; border-radius:10px; font-size:16px; background:white; }
+  h2 { color:var(--navy); font-size:22px; margin:24px 0 10px; }
+  .alert { border-left:5px solid var(--red); background:#fff3f3; padding:14px 16px; border-radius:8px; font-weight:bold; }
+  ul { padding-left:23px; line-height:1.65; }
+  .closing { margin-top:22px; background:var(--navy); color:white; padding:18px; border-radius:12px; text-align:center; font-size:19px; font-weight:bold; }
+  footer { text-align:center; color:#607286; font-size:13px; margin:18px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="symbol" aria-hidden="true">🛴</div>
+  <h1 id="title">Prévention – Trottinettes électriques</h1>
+  <p id="subtitle">Soyez prudents !</p>
+</header>
+<main>
+  <section class="card">
+    <label for="language" id="languageLabel">Langue / Language</label>
+    <select id="language" aria-label="Choisir la langue">
+      <option value="auto">Automatique / Automatic</option>
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="tr">Türkçe</option>
+      <option value="ar">العربية</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="de">Deutsch</option>
+      <option value="it">Italiano</option>
+      <option value="nl">Nederlands</option>
+      <option value="pl">Polski</option>
+      <option value="ro">Română</option>
+      <option value="ru">Русский</option>
+      <option value="uk">Українська</option>
+      <option value="zh-CN">中文（简体）</option>
+      <option value="zh-TW">繁體中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="hi">हिन्दी</option>
+      <option value="ur">اردو</option>
+      <option value="bn">বাংলা</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+      <option value="fa">فارسی</option>
+      <option value="ps">پښتو</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="th">ไทย</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="ms">Bahasa Melayu</option>
+      <option value="tl">Filipino</option>
+      <option value="sw">Kiswahili</option>
+      <option value="am">አማርኛ</option>
+      <option value="so">Soomaali</option>
+      <option value="ha">Hausa</option>
+      <option value="yo">Yorùbá</option>
+      <option value="zu">isiZulu</option>
+      <option value="af">Afrikaans</option>
+      <option value="el">Ελληνικά</option>
+      <option value="sv">Svenska</option>
+      <option value="no">Norsk</option>
+      <option value="da">Dansk</option>
+      <option value="fi">Suomi</option>
+      <option value="cs">Čeština</option>
+      <option value="sk">Slovenčina</option>
+      <option value="hu">Magyar</option>
+      <option value="bg">Български</option>
+      <option value="hr">Hrvatski</option>
+      <option value="sr">Српски</option>
+      <option value="he">עברית</option>
+      <option value="ku">Kurdî</option>
+      <option value="ne">नेपाली</option>
+      <option value="ta">தமிழ்</option>
+      <option value="te">తెలుగు</option>
+      <option value="ml">മലയാളം</option>
+      <option value="mr">मराठी</option>
+      <option value="gu">ગુજરાતી</option>
+      <option value="my">မြန်မာ</option>
+      <option value="km">ខ្មែរ</option>
+      <option value="lo">ລາວ</option>
+      <option value="mn">Монгол</option>
+      <option value="ka">ქართული</option>
+      <option value="hy">Հայերեն</option>
+      <option value="az">Azərbaycanca</option>
+      <option value="kk">Қазақша</option>
+      <option value="uz">Oʻzbekcha</option>
+    </select>
+    <div id="content" aria-live="polite"></div>
+  </section>
+  <footer id="footer">La langue est choisie automatiquement selon les préférences de votre téléphone. Vous pouvez aussi la modifier ci-dessus.</footer>
+</main>
+<script>
+const translations = {
+fr: {
+title:"Prévention – Trottinettes électriques", subtitle:"Soyez prudents !",
+intro:"Un moyen de transport pratique, mais aussi dangereux !",
+rules:"Les bons réflexes", items:[
+"Portez un casque.",
+"Respectez la limitation de vitesse : 25 km/h maximum.",
+"Utilisez les pistes cyclables lorsqu’elles sont disponibles.",
+"Ne téléphonez pas en roulant.",
+"Respectez les piétons."
+], warning:"Attention :", warningText:"Ne roulez jamais à deux sur une trottinette électrique et ne prenez pas de risques inutiles.",
+closing:"Ensemble, pour des trajets plus sûrs !",
+footer:"La langue est choisie automatiquement selon les préférences de votre téléphone. Vous pouvez aussi la modifier ci-dessus."
+},
+en: {
+title:"Safety – Electric Scooters", subtitle:"Stay safe!",
+intro:"A convenient way to travel, but it can also be dangerous!",
+rules:"Safety tips", items:[
+"Always wear a helmet.",
+"Follow the speed limit: 25 km/h maximum.",
+"Use cycle lanes whenever they are available.",
+"Do not use your phone while riding.",
+"Look out for pedestrians and respect them."
+], warning:"Important:",
+warningText:"Never carry another person on an electric scooter and do not take unnecessary risks.",
+closing:"Together, let's make every journey safer!",
+footer:"The language is selected automatically based on your phone settings. You can also change it above."
+},
+tr: {
+title:"Güvenlik – Elektrikli Scooter", subtitle:"Dikkatli olun!",
+intro:"Pratik bir ulaşım aracı, ancak tehlikeli de olabilir!",
+rules:"Güvenlik kuralları", items:[
+"Her zaman kask takın.",
+"Hız sınırına uyun: en fazla 25 km/sa.",
+"Varsa bisiklet yollarını kullanın.",
+"Sürüş sırasında telefon kullanmayın.",
+"Yayalara dikkat edin ve onlara saygı gösterin."
+], warning:"Dikkat:",
+warningText:"Elektrikli scooter'a asla ikinci bir kişi bindirmeyin ve gereksiz risk almayın.",
+closing:"Birlikte daha güvenli yolculuklar için!",
+footer:"Dil, telefonunuzun dil ayarına göre otomatik seçilir. Yukarıdan değiştirebilirsiniz."
+},
+ar: {
+title:"السلامة – السكوتر الكهربائي", subtitle:"احرص على سلامتك!",
+intro:"وسيلة نقل عملية، لكنها قد تكون خطيرة أيضًا!",
+rules:"إرشادات السلامة", items:[
+"ارتدِ خوذة دائمًا.",
+"احترم الحد الأقصى للسرعة: 25 كم/ساعة.",
+"استخدم مسارات الدراجات عندما تكون متاحة.",
+"لا تستخدم الهاتف أثناء القيادة.",
+"انتبه للمشاة واحترمهم."
+], warning:"تنبيه:",
+warningText:"لا تركب شخصًا آخر معك على السكوتر الكهربائي، وتجنب المخاطر غير الضرورية.",
+closing:"معًا، من أجل رحلات أكثر أمانًا!",
+footer:"يتم اختيار اللغة تلقائيًا وفق إعدادات هاتفك. ويمكنك تغييرها من الأعلى."
+},
+es: {
+title:"Prevención – Patinetes eléctricos", subtitle:"¡Ten cuidado!",
+intro:"Un medio de transporte práctico, pero también puede ser peligroso.",
+rules:"Consejos de seguridad", items:[
+"Usa siempre casco.",
+"Respeta el límite de velocidad: máximo 25 km/h.",
+"Utiliza los carriles bici cuando estén disponibles.",
+"No uses el teléfono mientras conduces.",
+"Presta atención a los peatones y respétalos."
+], warning:"Atención:",
+warningText:"Nunca lleves a otra persona en el patinete eléctrico y evita los riesgos innecesarios.",
+closing:"¡Juntos, por unos desplazamientos más seguros!",
+footer:"El idioma se selecciona automáticamente según los ajustes de tu teléfono. También puedes cambiarlo arriba."
+},
+pt: {
+title:"Prevenção – Trotinetes elétricas", subtitle:"Tenha cuidado!",
+intro:"Um meio de transporte prático, mas que também pode ser perigoso!",
+rules:"Conselhos de segurança", items:[
+"Use sempre capacete.",
+"Respeite o limite de velocidade: máximo de 25 km/h.",
+"Utilize as ciclovias quando estiverem disponíveis.",
+"Não utilize o telemóvel enquanto conduz.",
+"Tenha atenção aos peões e respeite-os."
+], warning:"Atenção:",
+warningText:"Nunca transporte outra pessoa na trotinete elétrica e evite riscos desnecessários.",
+closing:"Juntos, por viagens mais seguras!",
+footer:"O idioma é selecionado automaticamente de acordo com as definições do seu telemóvel. Também pode alterá-lo acima."
+}
+};
+const supported = Object.keys(translations);
+const googleTranslateLanguages = new Set([
+  "de","it","nl","pl","ro","ru","uk","zh-CN","zh-TW","ja","ko","hi","ur","bn",
+  "pa","fa","ps","vi","th","id","ms","tl","sw","am","so","ha","yo","zu","af",
+  "el","sv","no","da","fi","cs","sk","hu","bg","hr","sr","he","ku","ne","ta",
+  "te","ml","mr","gu","my","km","lo","mn","ka","hy","az","kk","uz"
+]);
+function detectedLanguage() {
+  const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "fr"];
+  for (const pref of prefs) {
+    const raw = String(pref);
+    const lower = raw.toLowerCase();
+    if (lower.startsWith("zh-tw") || lower.startsWith("zh-hk")) return "zh-TW";
+    if (lower.startsWith("zh")) return "zh-CN";
+    const code = lower.split("-")[0];
+    if (supported.includes(code) || googleTranslateLanguages.has(code)) return code;
+  }
+  return "fr";
+}
+function googleTranslateUrl(code) {
+  // Google Translate can translate this page once it has a public web address.
+  const pageUrl = window.location.href.split("#")[0];
+  return "https://translate.google.com/translate?sl=fr&tl=" +
+    encodeURIComponent(code) + "&u=" + encodeURIComponent(pageUrl);
+}
+function render(code) {
+  const t = translations[code] || translations.fr;
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("footer").textContent = t.footer;
+  document.getElementById("content").innerHTML = `
+    <div class="alert">${t.intro}</div>
+    <h2>${t.rules}</h2>
+    <ul>${t.items.map(item => `<li>${item}</li>`).join("")}</ul>
+    <h2>${t.warning}</h2>
+    <p>${t.warningText}</p>
+    
+    <div class="closing">${t.closing}</div>`;
+}
+const selector = document.getElementById("language");
+const initial = detectedLanguage();
+selector.value = supported.includes(initial) ? initial : "fr";
+render(selector.value);
+
+const translateNotice = document.createElement("p");
+translateNotice.id = "translateNotice";
+translateNotice.style.cssText = "margin-top:14px;font-size:14px;color:#526579;";
+translateNotice.textContent = "Pour les autres langues, sélectionnez une langue puis utilisez le bouton de traduction. Cette fonction nécessitera que la page soit publiée sur Internet.";
+document.querySelector(".card").appendChild(translateNotice);
+
+const translateButton = document.createElement("button");
+translateButton.type = "button";
+translateButton.textContent = "Traduire la page";
+translateButton.style.cssText = "margin-top:10px;width:100%;padding:13px;border:0;border-radius:10px;background:#12345a;color:white;font-size:16px;font-weight:bold;cursor:pointer;";
+document.querySelector(".card").appendChild(translateButton);
+
+selector.addEventListener("change", () => {
+  const code = selector.value === "auto" ? detectedLanguage() : selector.value;
+  if (supported.includes(code)) {
+    render(code);
+    translateButton.style.display = "none";
+    translateNotice.textContent = "La page est affichée dans la langue choisie.";
+  } else if (googleTranslateLanguages.has(code)) {
+    translateButton.style.display = "block";
+    translateNotice.textContent = "Cette langue sera traduite par Google Traduction lorsque la page sera publiée sur Internet.";
+  } else {
+    render("fr");
+  }
+});
+translateButton.addEventListener("click", () => {
+  const code = selector.value === "auto" ? detectedLanguage() : selector.value;
+  if (googleTranslateLanguages.has(code) && window.location.protocol !== "file:") {
+    window.open(googleTranslateUrl(code), "_blank", "noopener");
+  } else {
+    translateNotice.textContent = "Publiez d'abord cette page sur Internet pour activer la traduction Google.";
+  }
+});
+translateButton.style.display = googleTranslateLanguages.has(selector.value) ? "block" : "none";
+</script>
+</body>
+</html>
